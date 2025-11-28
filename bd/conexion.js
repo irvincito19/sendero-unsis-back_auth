@@ -1,5 +1,4 @@
 // bd/conexion.js
-require('dotenv').config();
 const mysql = require('mysql2/promise');
 
 // Usamos un POOL (mejor que conexión simple)
@@ -18,10 +17,10 @@ const db = mysql.createPool({
 (async () => {
   try {
     const conexion = await db.getConnection();
-    console.log("✅ Conectado a MySQL con Pool (mysql2/promise)");
+    console.log(" 📊 Conectado a MySQL con Pool (mysql2/promise)");
     conexion.release();
   } catch (error) {
-    console.log("❌ Error conectando a MySQL:", error);
+    console.log(" ❌ Error conectando a MySQL: ", error);
   }
 })();
 

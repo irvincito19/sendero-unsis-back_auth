@@ -1,4 +1,3 @@
-const { json } = require('express');
 const db = require('../bd/conexion');
 
 class Usuario {

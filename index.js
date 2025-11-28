@@ -1,13 +1,15 @@
+require('dotenv').config();
 const express = require('express');
 const conexion = require('./bd/conexion');
 const rutasUsuarios = require('./rutas/rutasUsuarios'); 
 const { swaggerUi, specs } = require('./swagger');
 
+
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true })); // <- Necesario si usas formularios
 
-const port = 3000;
+const port = process.env.PORT;
 
 //Configuración de Swagger
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs));
@@ -58,8 +60,8 @@ app.get('/api',(req, res) => {
 )
 
 app.listen(port,() => {
-        console.log(`EL servidor de autenticación está corriendo en el puerto ${port}`);
-        console.log(`Documentación disponible en http://localhost:${port}/api-docs`);
+        console.log(` 🚀 Servidor de autenticación corriendo en el puerto ${port}`);
+        console.log(` 📚 Documentación disponible en http://localhost:${port}/api-docs`);
     }
 );  
 
