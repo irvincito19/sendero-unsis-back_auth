@@ -14,6 +14,27 @@ const options = {
         email: 'irving.u.h.m@gmail.com'
       }
     },
+
+    // ==========================================
+    // 🔐 AGREGAR JWT A NIVEL GLOBAL EN SWAGGER
+    // ==========================================
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT'
+        }
+      }
+    },
+
+    // Aplica el esquema de seguridad a TODA la API
+    security: [
+      {
+        bearerAuth: []
+      }
+    ],
+
     servers: [
       {
         url: `http://localhost:3000`,
@@ -21,7 +42,9 @@ const options = {
       }
     ]
   },
-  apis: ['./rutas/*.js'], // Ruta donde buscarás la documentación
+
+  // Rutas donde Swagger buscará las anotaciones
+  apis: ['./rutas/*.js'],
 };
 
 const specs = swaggerJsdoc(options);

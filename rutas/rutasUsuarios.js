@@ -79,6 +79,8 @@ const controladorUsuario = require('../controladores/usuarioControlador');
  *   post:
  *     summary: Crear un nuevo usuario
  *     tags: [Usuarios]
+ *     security:
+ *       - bearerAuth: []
  *     description: Registra un nuevo usuario en el sistema
  *     requestBody:
  *       required: true
@@ -121,6 +123,8 @@ router.post('/',controladorUsuario.crearUsuario);
  *   get:
  *     summary: Listar todos los usuarios
  *     tags: [Usuarios]
+ *     security:
+ *       - bearerAuth: []
  *     description: Obtiene una lista de todos los usuarios registrados 
  *     responses:
  *       200:
@@ -129,7 +133,7 @@ router.post('/',controladorUsuario.crearUsuario);
  *           application/json:
  *             example:
  *                   - id: 1
- *                     usernamer: "juan"
+ *                     username: "juan"
  *                     password: "juan123"
  *                     nombre_completo: "Juan Pérez"
  *                     id_carrera: null
@@ -154,7 +158,7 @@ router.post('/',controladorUsuario.crearUsuario);
  *                     nombre_completo: "Irving Ulises Hernández Miguel"
  *                     id_carrera: 8
  *                     es_admin: 1
- *                     activo: 
+ *                     activo: 1
  *                     fecha_registro: "2025-01-15"
  *                     ultimo_login: "2025-01-15 10:30:00"
  *                     nombre_carrera: "LICENCIATURA EN INFORMÁTICA"
@@ -170,6 +174,8 @@ router.get('/',controladorUsuario.listarUsuarios);
  *   get:
  *     summary: Obtener un usuario por ID
  *     tags: [Usuarios]
+ *     security:
+ *       - bearerAuth: []
  *     description: Obtiene la información de un usuario específico mediante su ID
  *     parameters:
  *       - $ref: '#/components/parameters/idUsuario'
@@ -219,6 +225,8 @@ router.get('/:id',controladorUsuario.obtenerUsuarioPorId);
  *   get:
  *     summary: Obtener un usuario por nombre
  *     tags: [Usuarios]
+ *     security:
+ *       - bearerAuth: []
  *     description: Obtiene la información de un usuario específico mediante su nombre
  *     parameters:
  *       - in: path
@@ -254,6 +262,8 @@ router.get('/nombre/:nom',controladorUsuario.obtenerUsuarioPorNombre);
  *   put:
  *     summary: Actualizar un usuario por ID
  *     tags: [Usuarios]
+ *     security:
+ *      - bearerAuth: []
  *     description: Actualiza la información de un usuario existente
  *     parameters:
  *       - $ref: '#/components/parameters/idUsuario'
@@ -328,6 +338,8 @@ router.put('/:id',controladorUsuario.actualizarUsuarioPorId);
  *   delete:
  *     summary: Eliminar un usuario por ID
  *     tags: [Usuarios]
+ *     security:
+ *       - bearerAuth: []
  *     description: Elimina un usuario del sistema mediante su ID
  *     parameters:
  *       - $ref: '#/components/parameters/idUsuario'
